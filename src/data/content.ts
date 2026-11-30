@@ -629,9 +629,9 @@ export const documentsPage = {
   },
   h1: { fr: 'Documents à consulter', en: 'Documents', es: 'Documentos a consultar' },
   lead: {
-    fr: 'Consultez et téléchargez les horaires, formulaires et politiques de la STSV. Tous les fichiers sont en format PDF.',
-    en: 'Browse and download STSV schedules, forms and policies. All files are in PDF format.',
-    es: 'Consulta y descarga los horarios, formularios y políticas de la STSV. Todos los archivos están en formato PDF.',
+    fr: 'Consultez et téléchargez les horaires, formulaires et politiques de la STSV.',
+    en: 'Browse and download STSV schedules, forms and policies.',
+    es: 'Consulta y descarga los horarios, formularios y políticas de la STSV.',
   },
 };
 

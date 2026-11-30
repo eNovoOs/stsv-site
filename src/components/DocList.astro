@@ -16,13 +16,13 @@ const showFilters = !only && items.length > 6;
 
 const ui = {
   fr: { filter: 'Filtrer les documents', search: 'Rechercher par nom…', all: 'Tous les documents',
-        allPdf: 'Tous les PDF', found: 'documents trouvés', none: 'Aucun document trouvé',
+        dlWord: 'Télécharger le document Word', found: 'documents trouvés', none: 'Aucun document trouvé',
         tryAgain: 'Essayez d’ajuster votre recherche ou vos filtres.', dl: 'Télécharger le PDF' },
   en: { filter: 'Filter documents', search: 'Search by name…', all: 'All documents',
-        allPdf: 'All PDFs', found: 'documents found', none: 'No document found',
+        dlWord: 'Download the Word document', found: 'documents found', none: 'No document found',
         tryAgain: 'Try adjusting your search or filters.', dl: 'Download the PDF' },
   es: { filter: 'Filtrar documentos', search: 'Buscar por nombre…', all: 'Todos los documentos',
-        allPdf: 'Todos los PDF', found: 'documentos encontrados', none: 'Ningún documento encontrado',
+        dlWord: 'Descargar el documento Word', found: 'documentos encontrados', none: 'Ningún documento encontrado',
         tryAgain: 'Prueba a ajustar tu búsqueda o tus filtros.', dl: 'Descargar el PDF' },
 }[locale];
 ---
@@ -47,7 +47,7 @@ const ui = {
     </div>
   )}
 
-  <h2 class="docs__count-title">{ui.allPdf}</h2>
+  <h2 class="docs__count-title">{ui.all}</h2>
   <p class="docs__count"><span id="doc-count">{items.length}</span> {ui.found}</p>
 
   <ul class="docs__grid" id="doc-grid">
@@ -56,9 +56,9 @@ const ui = {
         <p class="doc__cat">{docCategories[d.category][locale]}</p>
         <h3 class="doc__title">{d.title[locale]}</h3>
         {d.note && <p class="doc__note">{d.note[locale]}</p>}
-        <a class="btn btn--file doc__dl" href={`/documents/${d.file}`}>
+        <a class="btn btn--file doc__dl" href={`/documents/${d.file}`} download={d.file.endsWith('.docx')}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
-          {ui.dl}
+          {d.file.endsWith('.docx') ? ui.dlWord : ui.dl}
         </a>
       </li>
     ))}

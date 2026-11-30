@@ -4,7 +4,7 @@ import PageHero from './PageHero.astro';
 import FareTable from './FareTable.astro';
 import DocList from './DocList.astro';
 import { useTranslations, type Locale } from '../i18n/ui';
-import { contact } from '../data/site';
+import { contact, transportRequest } from '../data/site';
 import { adapted as c, adaptedFares, adaptedFareNote } from '../data/content';
 import hero from '../assets/images/hero-transport-adapte.jpg';
 
@@ -59,6 +59,11 @@ const t = useTranslations(locale);
       <h2>{c.bookingTitle[locale]}</h2>
       <p>{c.bookingBody[locale]}</p>
       <ul class="file-grid">
+        <li>
+          <a class="btn btn--file" href={`/documents/${transportRequest.file}`} download>
+            {transportRequest.title[locale]} (Word)
+          </a>
+        </li>
         {c.bookingFiles.map((f) => (
           <li>
             <a class="btn btn--file" href={`/documents/${f.file}`}>

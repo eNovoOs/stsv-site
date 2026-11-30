@@ -518,6 +518,21 @@ export const docCategories: Record<DocCategory, L10n> = {
   },
 };
 
+export const transportRequest: Doc = {
+  file: 'demande-de-transport.docx',
+  category: 'adapted',
+  title: {
+    fr: 'Demande de transport',
+    en: 'Transportation request (French)',
+    es: 'Solicitud de transporte (en francés)',
+  },
+  note: {
+    fr: 'Pour réserver, modifier ou annuler un déplacement.',
+    en: 'To book, change or cancel a trip.',
+    es: 'Para reservar, modificar o cancelar un viaje.',
+  },
+};
+
 export const documents: Doc[] = [
   {
     file: line99JanuarySchedule,
@@ -615,6 +630,7 @@ export const documents: Doc[] = [
       es: 'Aplicación Transit — cómo funciona',
     },
   },
+  transportRequest,
   {
     file: 'TA_Criteres-admission.pdf',
     category: 'adapted',
