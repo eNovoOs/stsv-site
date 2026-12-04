@@ -111,6 +111,24 @@ export const line99JanuarySchedule = 'horaire-ligne-99-2027-01-04.pdf';
 
 export const notices: Notice[] = [
   {
+    id: 'sainte-martine-service',
+    active: true,
+    tone: 'info',
+    eyebrow: { fr: 'Avis de service', en: 'Service notice', es: 'Aviso de servicio' },
+    title: {
+      fr: 'Fin de la desserte de Sainte-Martine',
+      en: 'End of Sainte-Martine service',
+      es: 'Fin del servicio de Sainte-Martine',
+    },
+    body: {
+      fr: 'Le service de transport collectif à la demande entre Sainte-Martine et Salaberry-de-Valleyfield prend fin le 31 décembre 2026. Une réservation est requise pour les déplacements d’ici la fin du service.',
+      en: 'On-demand public transit between Sainte-Martine and Salaberry-de-Valleyfield ends on December 31, 2026. Reservations are required for trips until the service ends.',
+      es: 'El servicio de transporte colectivo a demanda entre Sainte-Martine y Salaberry-de-Valleyfield finaliza el 31 de diciembre de 2026. Se requiere reserva para viajar hasta el fin del servicio.',
+    },
+    ctaLabel: { fr: 'Voir l’horaire', en: 'View the schedule', es: 'Ver el horario' },
+    ctaHref: '/documents/Horaire-Sainte-Martine_des-17-aout-2026.pdf',
+  },
+  {
     id: 'holiday-schedule-2026-2027',
     active: true,
     until: '2027-01-01',
@@ -206,27 +224,6 @@ export const notices: Notice[] = [
       es: 'Ver el nuevo horario',
     },
     ctaHref: '/documents/Horaires-lignes-10-30-99_du-3-nov-2025_v2.pdf',
-  },
-  {
-    id: 'sainte-martine-service',
-    active: true,
-    tone: 'info',
-    eyebrow: { fr: 'Nouveau service', en: 'New service', es: 'Nuevo servicio' },
-    title: {
-      fr: 'Desserte de Sainte-Martine',
-      en: 'Sainte-Martine service',
-      es: 'Servicio a Sainte-Martine',
-    },
-    /* Le service a ouvert le 17 aout 2026. La formulation au futur annoncait
-       encore une date passee : elle passe au present. « Sur reservation » et la
-       direction viennent du PDF de l'horaire. */
-    body: {
-      fr: 'Le transport collectif à la demande vers Valleyfield est réservé aux résidentes et résidents de Sainte-Martine. Il faut réserver son déplacement.',
-      en: 'On-demand public transit to Valleyfield is available only to Sainte-Martine residents. A reservation is required.',
-      es: 'El transporte colectivo a demanda hacia Valleyfield es exclusivo para residentes de Sainte-Martine. Se requiere reserva.',
-    },
-    ctaLabel: { fr: 'Voir l’horaire', en: 'View the schedule', es: 'Ver el horario' },
-    ctaHref: '/documents/Horaire-Sainte-Martine_des-17-aout-2026.pdf',
   },
 ];
 
