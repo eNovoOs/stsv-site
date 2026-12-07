@@ -163,9 +163,9 @@ export const notices: Notice[] = [
     ctaHref: '/documents/Horaire-Sainte-Martine_des-17-aout-2026.pdf',
   },
   {
-    id: 'holiday-schedule-2026-2027',
+    id: 'holiday-schedule-2026-2027-updated',
     active: true,
-    until: '2027-01-01',
+    until: '2027-01-02',
     tone: 'info',
     eyebrow: { fr: 'Avis de service', en: 'Service notice', es: 'Aviso de servicio' },
     title: {
@@ -174,9 +174,9 @@ export const notices: Notice[] = [
       es: 'Horario del período festivo',
     },
     body: {
-      fr: 'Communibus et ligne 10 : horaire régulier. Ligne 99 : horaire réduit de fin de semaine. Billetterie fermée les 24 et 31 décembre 2026. Réservations par téléphone fermées le 25 décembre 2026 et le 1ᵉʳ janvier 2027.',
-      en: 'Communibus and line 10: regular schedule. Line 99: reduced weekend schedule. The ticket office is closed December 24 and 31, 2026. Phone reservations are unavailable December 25, 2026 and January 1, 2027.',
-      es: 'Communibus y línea 10: horario habitual. Línea 99: horario reducido de fin de semana. La taquilla estará cerrada el 24 y el 31 de diciembre de 2026. No habrá reservas por teléfono el 25 de diciembre de 2026 ni el 1 de enero de 2027.',
+      fr: 'Communibus et ligne 10 : horaire régulier. Ligne 99 : horaire réduit de fin de semaine. Billetterie fermée les 24, 25 et 31 décembre 2026 ainsi que le 1er janvier 2027. Réservations par téléphone fermées le 25 décembre et le 1er janvier, mais disponibles les 26 décembre 2026 et 2 janvier 2027.',
+      en: 'Communibus and line 10: regular schedule. Line 99: reduced weekend schedule. The ticket office is closed December 24, 25 and 31, 2026, and January 1, 2027. Phone reservations are unavailable December 25 and January 1, but available December 26, 2026 and January 2, 2027.',
+      es: 'Communibus y línea 10: horario habitual. Línea 99: horario reducido de fin de semana. La taquilla estará cerrada los días 24, 25 y 31 de diciembre de 2026 y el 1 de enero de 2027. No habrá reservas por teléfono el 25 de diciembre ni el 1 de enero, pero estarán disponibles el 26 de diciembre de 2026 y el 2 de enero de 2027.',
     },
   },
   {
