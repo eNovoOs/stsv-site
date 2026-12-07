@@ -8,6 +8,7 @@ const hasReduced = table.rows.some((r) => r.reduced);
 ---
 <div class="fare">
   <h3 class="fare__title">{table.title[locale]}</h3>
+  <slot />
   {caption && <p class="fare__caption">{caption}</p>}
   <div class="table-scroll">
     <table>

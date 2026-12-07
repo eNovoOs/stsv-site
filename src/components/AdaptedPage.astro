@@ -4,13 +4,23 @@ import PageHero from './PageHero.astro';
 import FareTable from './FareTable.astro';
 import DocList from './DocList.astro';
 import { useTranslations, type Locale } from '../i18n/ui';
-import { contact, transportRequest } from '../data/site';
+import { contact, outsideFareGuide, transportRequest } from '../data/site';
 import { adapted as c, adaptedFares, adaptedFareNote } from '../data/content';
 import hero from '../assets/images/hero-transport-adapte.jpg';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = useTranslations(locale);
+const outsideFareLink = {
+  fr: 'Tarifs à compter du 1er février 2027 (PDF)',
+  en: 'Fares effective February 1, 2027 (PDF in French)',
+  es: 'Tarifas a partir del 1 de febrero de 2027 (PDF en francés)',
+};
+const previousFareCaption = {
+  fr: 'Tarifs pour les déplacements jusqu’au 31 janvier 2027 inclusivement',
+  en: 'Fares for trips through January 31, 2027',
+  es: 'Tarifas para viajes hasta el 31 de enero de 2027 inclusive',
+};
 ---
 <Base locale={locale} page="adapted" title={c.meta.title[locale]} description={c.meta.description[locale]}>
   <PageHero
@@ -90,7 +100,15 @@ const t = useTranslations(locale);
   <section class="section" id="tarifs">
     <div class="wrap">
       <h2>{{ fr: 'Grille tarifaire', en: 'Fare table', es: 'Tabla de tarifas' }[locale]}</h2>
-      {adaptedFares.map((f) => <FareTable table={f} locale={locale} />)}
+      {adaptedFares.map((f) => f.id === 'adapted-fare-outside' ? (
+        <FareTable table={f} locale={locale} caption={previousFareCaption[locale]}>
+          <p id="tarifs-hors-territoire">
+            <a class="btn btn--file" href={`/documents/${outsideFareGuide.file}`}>
+              {outsideFareLink[locale]}
+            </a>
+          </p>
+        </FareTable>
+      ) : <FareTable table={f} locale={locale} />)}
       <p class="note">{adaptedFareNote[locale]}</p>
 
       <h2 class="mt">{c.offScheduleTitle[locale]}</h2>

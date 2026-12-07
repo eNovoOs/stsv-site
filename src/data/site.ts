@@ -109,7 +109,41 @@ export const banner: Notice = {
 
 export const line99JanuarySchedule = 'horaire-ligne-99-2027-01-04.pdf';
 
+export const outsideFareGuide = {
+  file: 'grille-tarifaire-transport-adapte-2027.pdf',
+  category: 'adapted',
+  title: {
+    fr: 'Grille tarifaire 2027 du transport adapté',
+    en: '2027 adapted transportation fare guide (in French)',
+    es: 'Guía de tarifas 2027 del transporte adaptado (en francés)',
+  },
+  note: {
+    fr: 'Les tarifs hors territoire s’appliquent aux déplacements à compter du 1er février 2027. Ils figurent au bas de la grille.',
+    en: 'Out-of-territory fares apply to trips on or after February 1, 2027. See the last table in the guide.',
+    es: 'Las tarifas fuera del territorio se aplican a los viajes a partir del 1 de febrero de 2027. Consulte la última tabla de la guía.',
+  },
+} satisfies Doc;
+
 export const notices: Notice[] = [
+  {
+    id: 'out-of-territory-fares-2027',
+    active: true,
+    until: '2027-02-28',
+    tone: 'info',
+    eyebrow: { fr: 'Transport adapté', en: 'Adapted transportation', es: 'Transporte adaptado' },
+    title: {
+      fr: 'Nouveaux tarifs hors territoire',
+      en: 'New out-of-territory fares',
+      es: 'Nuevas tarifas fuera del territorio',
+    },
+    body: outsideFareGuide.note,
+    ctaLabel: {
+      fr: 'Consulter la grille tarifaire (PDF)',
+      en: 'View the fare guide (PDF in French)',
+      es: 'Consultar las tarifas (PDF en francés)',
+    },
+    ctaHref: `/documents/${outsideFareGuide.file}`,
+  },
   {
     id: 'sainte-martine-service',
     active: true,
@@ -628,6 +662,7 @@ export const documents: Doc[] = [
     },
   },
   transportRequest,
+  outsideFareGuide,
   {
     file: 'TA_Criteres-admission.pdf',
     category: 'adapted',
