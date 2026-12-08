@@ -40,13 +40,13 @@ export const contactSubjects: ContactSubject[] = [
   },
   {
     value: 'support',
-    label: { fr: 'Soutien', en: 'Support', es: 'Soporte' },
+    label: { fr: 'Soutien et commentaires', en: 'Support and feedback', es: 'Ayuda y comentarios' },
   },
 ];
 
 /* ------------------------------------------------------------------
    Avis et annonces — les avis urgents passent en premier, puis l’ordre ci-dessous.
-   `until` archive un avis; `active: false` le retire de la publication.
+   `until` retire automatiquement un avis échu; `active: false` le retire de la publication.
    ------------------------------------------------------------------ */
 export type Notice = {
   id: string;
@@ -55,6 +55,7 @@ export type Notice = {
   eyebrow: L10n;
   title: L10n;
   body: L10n;
+  summary?: L10n;
   ctaLabel?: L10n;
   ctaHref?: string;
   /**
@@ -109,6 +110,7 @@ export const notices: Notice[] = [
       en: 'Holiday service schedule',
       es: 'Horario del período festivo',
     },
+    summary: { fr: 'Fermetures de la billetterie et dates de réservation par téléphone.', en: 'Ticket office closures and phone booking dates.', es: 'Cierres de la taquilla y fechas de reserva por teléfono.' },
     body: {
       fr: 'Communibus et ligne 10 : horaire régulier. Ligne 99 : horaire réduit de fin de semaine.\n\nBilletterie fermée les 24, 25 et 31 décembre 2026 ainsi que le 1er janvier 2027.\n\nRéservations par téléphone fermées le 25 décembre et le 1er janvier, mais disponibles les 26 décembre 2026 et 2 janvier 2027.',
       en: 'Communibus and line 10: regular schedule. Line 99: reduced weekend schedule.\n\nThe ticket office is closed December 24, 25 and 31, 2026, and January 1, 2027.\n\nPhone reservations are unavailable December 25 and January 1, but available December 26, 2026 and January 2, 2027.',
@@ -126,6 +128,7 @@ export const notices: Notice[] = [
       en: 'New out-of-territory fares',
       es: 'Nuevas tarifas fuera del territorio',
     },
+    summary: { fr: 'Transport adapté : nouveaux tarifs dès le 1er février 2027.', en: 'Adapted transportation: new fares from February 1, 2027.', es: 'Transporte adaptado: nuevas tarifas desde el 1 de febrero de 2027.' },
     body: outsideFareGuide.note,
     ctaLabel: {
       fr: 'Consulter la grille tarifaire (PDF)',
@@ -145,6 +148,7 @@ export const notices: Notice[] = [
       en: 'End of Sainte-Martine service',
       es: 'Fin del servicio de Sainte-Martine',
     },
+    summary: { fr: 'Dernière journée de service le 31 décembre 2026.', en: 'Last day of service: December 31, 2026.', es: 'Último día de servicio: 31 de diciembre de 2026.' },
     body: {
       fr: 'Le service de transport collectif à la demande entre Sainte-Martine et Salaberry-de-Valleyfield prend fin le 31 décembre 2026. Une réservation est requise pour les déplacements d’ici la fin du service.',
       en: 'On-demand public transit between Sainte-Martine and Salaberry-de-Valleyfield ends on December 31, 2026. Reservations are required for trips until the service ends.',
@@ -163,6 +167,7 @@ export const notices: Notice[] = [
       en: 'New trips starting January 4, 2027',
       es: 'Nuevos trayectos a partir del 4 de enero de 2027',
     },
+    summary: { fr: 'Consultez le nouvel horaire vers la gare de Vaudreuil.', en: 'See the new schedule to Vaudreuil station.', es: 'Consulta el nuevo horario hacia la estación de Vaudreuil.' },
     body: {
       fr: 'Consultez le nouvel horaire de la ligne 99 entre Salaberry-de-Valleyfield et la gare de Vaudreuil.',
       en: 'See the new line 99 schedule between Salaberry-de-Valleyfield and Vaudreuil station.',

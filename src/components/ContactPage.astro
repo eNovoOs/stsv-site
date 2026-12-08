@@ -48,8 +48,13 @@ const t = useTranslations(locale);
           </ul>
         </div>
       </div>
-      <div class="ct__form">
+      <div class="ct__form" id="commentaires">
         <h2>{c.formTitle[locale]}</h2>
+        <p>{{
+          fr: 'Une suggestion ou un commentaire sur le service? Écrivez-nous ici.',
+          en: 'Have a suggestion or feedback about our service? Write to us here.',
+          es: '¿Tienes una sugerencia o un comentario sobre el servicio? Escríbenos aquí.',
+        }[locale]}</p>
         <Form locale={locale} kind="contact" />
       </div>
     </div>
@@ -74,5 +79,6 @@ const t = useTranslations(locale);
      horizontal a 1280 et 1366, les deux largeurs d'ecran les plus courantes.
      `min-width: 0` laisse les colonnes se reduire pour de bon. */
   .ct__info, .ct__form { min-width: 0; }
+  .ct__form { scroll-margin-top: calc(var(--header-h) + 1rem); }
   @media (min-width: 900px) { .ct { grid-template-columns: 1fr 1.3fr; gap: var(--sp-7); } }
 </style>

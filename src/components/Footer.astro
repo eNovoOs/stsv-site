@@ -24,6 +24,11 @@ const year = new Date().getFullYear();
     <nav class="ftr__links" aria-label={t('home.quickLinks')}>
       <a href={path('notices', locale)}>{noticeCopy[locale].title}</a>
       <a href={path('contact', locale)}>{t('nav.contact')}</a>
+      <a href={`${path('contact', locale)}#commentaires`}>{{
+        fr: 'Laisser un commentaire',
+        en: 'Share feedback',
+        es: 'Dejar un comentario',
+      }[locale]}</a>
       <a href={privacyDoc}>{t('footer.privacy')}</a>
       <a href={path('newsletter', locale)}>{t('nav.newsletter')}</a>
       <a class="ftr__phone" href={contact.phoneHref}>{contact.phoneDisplay}</a>

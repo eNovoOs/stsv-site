@@ -12,7 +12,7 @@ const t = useTranslations(locale);
 const thumbs = import.meta.glob<{ default: ImageMetadata }>('../assets/tutoriels/*.jpg', { eager: true });
 const thumbOf = (id: string) => thumbs[`../assets/tutoriels/${id}.jpg`]?.default;
 ---
-<Base locale={locale} page="tutorials" title={c.meta.title[locale]} description={c.meta.description[locale]}>
+<Base locale={locale} page="tutorials" noindex title={c.meta.title[locale]} description={c.meta.description[locale]}>
   <PageHero title={c.h1[locale]} lead={c.lead[locale]} />
 
   <section class="section">

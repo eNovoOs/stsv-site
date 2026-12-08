@@ -13,6 +13,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      filter: (url) => !/\/(tutoriels|tutorials|tutoriales)\/?$/.test(new URL(url).pathname),
       i18n: { defaultLocale: 'fr', locales: { fr: 'fr-CA', en: 'en-CA', es: 'es' } },
     }),
   ],

@@ -11,9 +11,6 @@ const copy = noticeCopy[locale];
 const day = serviceDate();
 const notices = publishedNotices();
 const current = notices.filter(({ until }) => !until || until >= day);
-const archive = notices
-  .filter(({ until }) => until && until < day)
-  .sort((first, second) => (second.until ?? '').localeCompare(first.until ?? ''));
 ---
 
 <Base locale={locale} page="notices" title={`${copy.title} — STSV`} description={copy.description}>
@@ -28,14 +25,6 @@ const archive = notices
         {current.length ? current.map((notice) => <NoticeCard notice={notice} locale={locale} />) : <p>{copy.empty}</p>}
       </div>
     </section>
-    {archive.length > 0 && (
-      <section aria-labelledby="past-notices">
-        <h2 id="past-notices">{copy.archive}</h2>
-        <div class="notices-page__list">
-          {archive.map((notice) => <NoticeCard notice={notice} locale={locale} />)}
-        </div>
-      </section>
-    )}
   </div>
 </Base>
 

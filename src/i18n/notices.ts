@@ -4,7 +4,9 @@ export const noticeCopy = {
     all: 'Voir tous les avis',
     description: 'Consultez les changements d’horaire, les interruptions de service et les annonces de la STSV.',
     current: 'Avis en vigueur et à venir',
-    archive: 'Anciens avis',
+    next: 'Avis suivant',
+    pause: 'Mettre le défilement en pause',
+    play: 'Reprendre le défilement',
     empty: 'Aucun avis de service en vigueur ou à venir.',
   },
   en: {
@@ -12,7 +14,9 @@ export const noticeCopy = {
     all: 'View all notices',
     description: 'Check STSV schedule changes, service interruptions and announcements.',
     current: 'Current and upcoming notices',
-    archive: 'Past notices',
+    next: 'Next notice',
+    pause: 'Pause notice rotation',
+    play: 'Resume notice rotation',
     empty: 'There are no current or upcoming service notices.',
   },
   es: {
@@ -20,7 +24,9 @@ export const noticeCopy = {
     all: 'Ver todos los avisos',
     description: 'Consulta los cambios de horario, las interrupciones del servicio y los anuncios de la STSV.',
     current: 'Avisos vigentes y próximos',
-    archive: 'Avisos anteriores',
+    next: 'Siguiente aviso',
+    pause: 'Pausar la rotación de avisos',
+    play: 'Reanudar la rotación de avisos',
     empty: 'No hay avisos de servicio vigentes ni próximos.',
   },
 } as const;

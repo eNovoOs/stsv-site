@@ -8,46 +8,68 @@ const { locale } = Astro.props as { locale: Locale };
 const copy = noticeCopy[locale];
 const day = serviceDate();
 const current = publishedNotices().filter(({ until }) => !until || until >= day);
+const noticesPath = path('notices', locale);
 ---
 
 <aside class="notice-strip" aria-label={copy.title}>
   <div class="wrap notice-strip__inner" data-notice-strip>
-    <div class="notice-strip__feature">
-      {current.map((notice, index) => (
-        <a
-          class:list={['notice-strip__lead', { 'notice-strip__lead--urgent': notice.tone === 'alert' }]}
-          href={`${path('notices', locale)}#${notice.id}`}
-          data-notice-end={notice.until ?? ''}
-          hidden={index !== 0}
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M12 11v5m0-8v1" />
-          </svg>
-          {notice.title[locale]}
-        </a>
-      ))}
+    {current.length > 0 && (
+      <div class="notice-strip__feature">
+        {current.map((notice, index) => (
+          <a
+            class:list={['notice-strip__lead', { 'notice-strip__lead--urgent': notice.tone === 'alert' }]}
+            href={`${noticesPath}#${notice.id}`}
+            data-notice-end={notice.until ?? ''}
+            data-inactive={index !== 0 ? '' : undefined}
+          >
+            <strong>{notice.title[locale]}</strong>
+            {notice.summary && <span>{notice.summary[locale]}</span>}
+          </a>
+        ))}
+      </div>
+    )}
+    <div class="notice-strip__actions">
+      <div class="notice-strip__controls" data-controls hidden>
+        <button type="button" data-pause data-play-label={copy.play} data-pause-label={copy.pause} aria-label={copy.pause}>
+          <span aria-hidden="true">Ⅱ</span>
+        </button>
+        <button type="button" data-next aria-label={copy.next}><span aria-hidden="true">›</span></button>
+      </div>
+      <a class="notice-strip__all" href={noticesPath}>{copy.all} <span aria-hidden="true">→</span></a>
     </div>
-    <a class="notice-strip__all" href={path('notices', locale)}>{copy.all} <span aria-hidden="true">→</span></a>
   </div>
 </aside>
 
 <style>
   .notice-strip { background: #eef4ff; border-bottom: 1px solid #dce6fa; color: var(--ink-900); }
-  .notice-strip__inner { display: flex; align-items: center; justify-content: space-between; gap: .35rem 1rem; flex-wrap: wrap; }
-  .notice-strip__feature:not(:has(a:not([hidden]))) { display: none; }
-  .notice-strip a { font-size: .84rem; line-height: 1.35; font-weight: 600; overflow-wrap: anywhere; }
-  .notice-strip__lead, .notice-strip__all { min-height: 44px; display: inline-flex; align-items: center; gap: .5rem; padding-block: .4rem; }
+  .notice-strip__inner { display: flex; align-items: center; justify-content: space-between; gap: 0 1rem; }
+  .notice-strip__feature { display: grid; flex: 1; min-width: 0; }
+  .notice-strip__lead {
+    grid-area: 1 / 1; align-self: center; display: grid; gap: .15rem;
+    padding-block: .55rem; color: inherit; text-decoration: none;
+    overflow-wrap: anywhere; line-height: 1.35; font-size: .85rem;
+  }
+  .notice-strip__lead[data-inactive] { visibility: hidden; }
   .notice-strip__lead[hidden] { display: none; }
-  .notice-strip__lead { color: inherit; text-decoration: none; }
-  .notice-strip__lead:hover { text-decoration: underline; }
-  .notice-strip__lead svg { flex: none; color: #1746ae; }
-  .notice-strip__lead--urgent, .notice-strip__lead--urgent svg { color: #961e28; }
-  .notice-strip__all { color: #1746ae; text-underline-offset: .2em; }
-  @media (max-width: 540px) {
-    .notice-strip__inner { gap: 0; }
+  .notice-strip__lead:hover strong, .notice-strip__lead:focus-visible strong { text-decoration: underline; }
+  .notice-strip__lead span { font-size: .78rem; color: var(--gray-600); }
+  .notice-strip__lead--urgent strong { color: #961e28; }
+  .notice-strip__actions, .notice-strip__controls { display: flex; align-items: center; gap: .25rem; }
+  .notice-strip__actions { margin-inline-start: auto; }
+  .notice-strip__controls[hidden] { display: none; }
+  .notice-strip__controls button {
+    width: 44px; min-height: 44px; border: 0; border-radius: .4rem;
+    background: transparent; color: #1746ae; cursor: pointer; font: inherit; font-weight: 600;
+  }
+  .notice-strip__controls button:hover { background: #dbe7ff; }
+  .notice-strip__all {
+    display: inline-flex; align-items: center; gap: .35rem;
+    min-height: 44px; color: #1746ae; font-size: .84rem; font-weight: 600; text-underline-offset: .2em;
+  }
+  @media (max-width: 620px) {
+    .notice-strip__inner { flex-wrap: wrap; }
     .notice-strip__feature { flex-basis: 100%; }
-    .notice-strip__feature:has(a:not([hidden])) + .notice-strip__all { margin-left: 26px; }
+    .notice-strip__lead { padding-block: .55rem 0; }
   }
   @media print { .notice-strip { display: none; } }
 </style>
@@ -55,9 +77,48 @@ const current = publishedNotices().filter(({ until }) => !until || until >= day)
 <script>
   import { serviceDate } from '../data/notice-date';
 
-  const strip = document.querySelector('[data-notice-strip]');
+  const strip = document.querySelector<HTMLElement>('[data-notice-strip]');
   const day = serviceDate();
   const leads = Array.from(strip?.querySelectorAll<HTMLElement>('[data-notice-end]') ?? []);
-  const first = leads.find((lead) => !lead.dataset.noticeEnd || lead.dataset.noticeEnd >= day);
-  leads.forEach((lead) => { lead.hidden = lead !== first; });
+  const current = leads.filter((lead) => {
+    lead.hidden = Boolean(lead.dataset.noticeEnd && lead.dataset.noticeEnd < day);
+    return !lead.hidden;
+  });
+
+  let index = 0;
+  function showCurrent() {
+    current.forEach((lead, position) => lead.toggleAttribute('data-inactive', position !== index));
+  }
+  showCurrent();
+
+  const controls = strip?.querySelector<HTMLElement>('[data-controls]');
+  const pause = controls?.querySelector<HTMLButtonElement>('[data-pause]');
+  const next = controls?.querySelector<HTMLButtonElement>('[data-next]');
+  if (strip && controls && pause && next && current.length > 1) {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = motion.matches;
+    const updatePause = () => {
+      pause.setAttribute('aria-label', (paused ? pause.dataset.playLabel : pause.dataset.pauseLabel) ?? '');
+      const icon = pause.querySelector('span');
+      if (icon) icon.textContent = paused ? '▶' : 'Ⅱ';
+    };
+    const advance = () => {
+      index = (index + 1) % current.length;
+      showCurrent();
+    };
+    controls.hidden = false;
+    updatePause();
+    motion.addEventListener('change', (event) => {
+      paused = event.matches;
+      updatePause();
+    });
+    pause.addEventListener('click', () => {
+      paused = !paused;
+      updatePause();
+    });
+    next.addEventListener('click', advance);
+    window.setInterval(() => {
+      if (!paused && !document.hidden && !strip.matches(':hover, :focus-within')) advance();
+    }, 8000);
+  }
 </script>
