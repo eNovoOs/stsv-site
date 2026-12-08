@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Topbar from '../components/Topbar.astro';
-import Toasts from '../components/Toasts.astro';
+import NoticeStrip from '../components/NoticeStrip.astro';
 import Schema from '../components/Schema.astro';
 import { htmlLang, localesFor, useTranslations, type Locale, type RouteKey, path } from '../i18n/ui';
 
@@ -14,14 +14,10 @@ interface Props {
   description: string;
   faq?: { question: string; answer: string }[];
   noindex?: boolean;
-  /**
-   * Avis flottants et rappel de l'infolettre. Une page d'arrivée par code QR
-   * s'en passe : sur téléphone, ils couvrent l'en-tête au premier affichage.
-   */
-  toasts?: boolean;
+  showNoticeStrip?: boolean;
 }
 
-const { locale, page, title, description, faq, noindex = false, toasts = true } = Astro.props;
+const { locale, page, title, description, faq, noindex = false, showNoticeStrip = true } = Astro.props;
 const t = useTranslations(locale);
 const site = Astro.site ?? new URL('https://stsv.ca');
 const canonical = new URL(path(page, locale), site).href;
@@ -80,10 +76,10 @@ const ogImage = new URL(`/brand/og-${locale}.png`, site).href;
     <a class="skip-link" href="#main">{t('a11y.skip')}</a>
     <Topbar locale={locale} page={page} />
     <Header locale={locale} page={page} />
+    {showNoticeStrip && page !== 'notices' && <NoticeStrip locale={locale} />}
     <main id="main">
       <slot />
     </main>
-    {toasts && <Toasts locale={locale} />}
     <Footer locale={locale} />
   </body>
 </html>

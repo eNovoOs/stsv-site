@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { useTranslations, path, type Locale } from '../i18n/ui';
-import { contact, banner, isExpired, todayUTC } from '../data/site';
+import { contact } from '../data/site';
 
 import heroImg from '../assets/images/hero-valleyfield.jpg';
 import cardLignes from '../assets/images/card-lignes-fixes.jpg';
@@ -87,12 +87,6 @@ const heroAlt = {
         </div>
       </div>
 
-      {banner.active && !isExpired(banner, todayUTC()) && (
-        <p class="hero__alert" data-until={banner.until}>
-          <span class="hero__alert-tag">{banner.eyebrow[locale]}</span>
-          {banner.title[locale]}
-        </p>
-      )}
     </div>
   </section>
 
@@ -170,16 +164,7 @@ const heroAlt = {
   }
   .btn--glass:hover { background: rgba(255, 255, 255, .95); color: var(--ink-900); border-color: transparent; }
 
-  .hero__alert {
-    margin: var(--sp-4) 0 0; text-align: center;
-    font-size: .88rem; color: var(--gray-600);
-    display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: center;
-  }
-  .hero__alert-tag {
-    font-family: var(--font-mono); font-size: .62rem; font-weight: 500;
-    text-transform: uppercase; letter-spacing: .1em;
-    background: var(--lime); color: var(--black); padding: .15rem .45rem; border-radius: 4px;
-  }
+
 
   /* ---------- Services : image + libellé dessous ---------- */
   .services h2, .quick h2 { margin-bottom: var(--sp-5); }

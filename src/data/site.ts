@@ -45,8 +45,8 @@ export const contactSubjects: ContactSubject[] = [
 ];
 
 /* ------------------------------------------------------------------
-   Avis de service — modifier ici pour changer la bannière et les cartes
-   Mettre `active: false` pour retirer un avis sans le supprimer.
+   Avis et annonces — les avis urgents passent en premier, puis l’ordre ci-dessous.
+   `until` archive un avis; `active: false` le retire de la publication.
    ------------------------------------------------------------------ */
 export type Notice = {
   id: string;
@@ -64,33 +64,6 @@ export type Notice = {
   until?: string;
 };
 
-/** Date du jour en AAAA-MM-JJ, UTC — celle dont dispose la construction. */
-export function todayUTC(): string {
-  return new Date().toISOString().slice(0, 10);
-}
-
-/**
- * Un avis est-il échu ?
- *
- * `until` est le dernier jour d'affichage : « 2026-10-12 » reste visible le
- * 12 octobre et disparaît le 13. Les chaînes AAAA-MM-JJ se comparent comme
- * des dates, sans passer par un fuseau.
- *
- * Le site est construit à l'avance : ce filtre ne retire l'avis qu'au
- * déploiement suivant. Un second contrôle tourne donc dans le navigateur, à
- * l'heure locale du visiteur — c'est lui qui fait tenir l'échéance quand
- * personne ne redéploie. D'où la marge d'un jour ici : la construction tourne
- * en UTC, où le 13 commence quatre heures avant minuit au Québec, et elle ne
- * doit pas retirer un avis encore valide pour un usager.
- */
-export function isExpired(notice: { until?: string }, today: string, graceDays = 1): boolean {
-  if (!notice.until) return false;
-  const limite = new Date(`${notice.until}T00:00:00Z`);
-  limite.setUTCDate(limite.getUTCDate() + graceDays);
-  return today > limite.toISOString().slice(0, 10);
-}
-
-/** Bandeau rouge en haut de page. Laisser `active: false` s'il n'y a rien. */
 export const banner: Notice = {
   id: 'main-street-closure',
   /* Retire le 26 aout 2026 a la demande de la STSV : le detour n'etait plus
@@ -126,6 +99,23 @@ export const outsideFareGuide = {
 
 export const notices: Notice[] = [
   {
+    id: 'holiday-schedule-2026-2027-updated',
+    active: true,
+    until: '2027-01-02',
+    tone: 'info',
+    eyebrow: { fr: 'Avis de service', en: 'Service notice', es: 'Aviso de servicio' },
+    title: {
+      fr: 'Horaire de la période des fêtes',
+      en: 'Holiday service schedule',
+      es: 'Horario del período festivo',
+    },
+    body: {
+      fr: 'Communibus et ligne 10 : horaire régulier. Ligne 99 : horaire réduit de fin de semaine.\n\nBilletterie fermée les 24, 25 et 31 décembre 2026 ainsi que le 1er janvier 2027.\n\nRéservations par téléphone fermées le 25 décembre et le 1er janvier, mais disponibles les 26 décembre 2026 et 2 janvier 2027.',
+      en: 'Communibus and line 10: regular schedule. Line 99: reduced weekend schedule.\n\nThe ticket office is closed December 24, 25 and 31, 2026, and January 1, 2027.\n\nPhone reservations are unavailable December 25 and January 1, but available December 26, 2026 and January 2, 2027.',
+      es: 'Communibus y línea 10: horario habitual. Línea 99: horario reducido de fin de semana.\n\nLa taquilla estará cerrada los días 24, 25 y 31 de diciembre de 2026 y el 1 de enero de 2027.\n\nNo habrá reservas por teléfono el 25 de diciembre ni el 1 de enero, pero estarán disponibles el 26 de diciembre de 2026 y el 2 de enero de 2027.',
+    },
+  },
+  {
     id: 'out-of-territory-fares-2027',
     active: true,
     until: '2027-02-28',
@@ -147,6 +137,7 @@ export const notices: Notice[] = [
   {
     id: 'sainte-martine-service',
     active: true,
+    until: '2026-12-31',
     tone: 'info',
     eyebrow: { fr: 'Avis de service', en: 'Service notice', es: 'Aviso de servicio' },
     title: {
@@ -161,23 +152,6 @@ export const notices: Notice[] = [
     },
     ctaLabel: { fr: 'Voir l’horaire', en: 'View the schedule', es: 'Ver el horario' },
     ctaHref: '/documents/Horaire-Sainte-Martine_des-17-aout-2026.pdf',
-  },
-  {
-    id: 'holiday-schedule-2026-2027-updated',
-    active: true,
-    until: '2027-01-02',
-    tone: 'info',
-    eyebrow: { fr: 'Avis de service', en: 'Service notice', es: 'Aviso de servicio' },
-    title: {
-      fr: 'Horaire de la période des fêtes',
-      en: 'Holiday service schedule',
-      es: 'Horario del período festivo',
-    },
-    body: {
-      fr: 'Communibus et ligne 10 : horaire régulier. Ligne 99 : horaire réduit de fin de semaine. Billetterie fermée les 24, 25 et 31 décembre 2026 ainsi que le 1er janvier 2027. Réservations par téléphone fermées le 25 décembre et le 1er janvier, mais disponibles les 26 décembre 2026 et 2 janvier 2027.',
-      en: 'Communibus and line 10: regular schedule. Line 99: reduced weekend schedule. The ticket office is closed December 24, 25 and 31, 2026, and January 1, 2027. Phone reservations are unavailable December 25 and January 1, but available December 26, 2026 and January 2, 2027.',
-      es: 'Communibus y línea 10: horario habitual. Línea 99: horario reducido de fin de semana. La taquilla estará cerrada los días 24, 25 y 31 de diciembre de 2026 y el 1 de enero de 2027. No habrá reservas por teléfono el 25 de diciembre ni el 1 de enero, pero estarán disponibles el 26 de diciembre de 2026 y el 2 de enero de 2027.',
-    },
   },
   {
     id: 'line-99-new-trips-january-2027',
@@ -260,6 +234,15 @@ export const notices: Notice[] = [
     ctaHref: '/documents/Horaires-lignes-10-30-99_du-3-nov-2025_v2.pdf',
   },
 ];
+
+export function publishedNotices(): Notice[] {
+  const published = [banner, ...notices].filter((notice) => notice.active);
+  return [
+    ...published.filter((notice) => notice.tone === 'alert'),
+    ...published.filter((notice) => notice.tone === 'info'),
+  ];
+}
+
 
 /* ------------------------------------------------------------------
    Lignes fixes

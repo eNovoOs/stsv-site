@@ -1,0 +1,27 @@
+---
+import type { Notice } from '../data/site';
+import type { Locale } from '../i18n/ui';
+
+const { notice, locale } = Astro.props as { notice: Notice; locale: Locale };
+---
+
+<article id={notice.id} class:list={['notice', { 'notice--urgent': notice.tone === 'alert' }]}>
+  <p class="notice__category">{notice.eyebrow[locale]}</p>
+  <h3>{notice.title[locale]}</h3>
+  {notice.body[locale].split('\n\n').filter(Boolean).map((paragraph) => <p>{paragraph}</p>)}
+  {notice.ctaHref && notice.ctaLabel && <a href={notice.ctaHref}>{notice.ctaLabel[locale]} <span aria-hidden="true">→</span></a>}
+</article>
+
+<style>
+  .notice {
+    background: white; border: 1px solid #dce6fa; border-left: 4px solid var(--blue);
+    border-radius: 12px; padding: clamp(1rem, 3vw, 1.5rem);
+    scroll-margin-top: 7rem; overflow-wrap: anywhere;
+  }
+  .notice--urgent { border-left-color: #961e28; }
+  .notice:target { outline: 2px solid #1746ae; outline-offset: 3px; }
+  .notice h3 { margin: .25rem 0 .65rem; font-size: clamp(1.1rem, 3vw, 1.35rem); }
+  .notice p { margin: 0 0 .55rem; }
+  .notice .notice__category { color: #1746ae; font-size: .82rem; font-weight: 600; margin: 0; }
+  .notice a { color: #1746ae; font-weight: 600; min-height: 44px; display: inline-block; padding-block: .7rem; text-underline-offset: .2em; }
+</style>

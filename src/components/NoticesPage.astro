@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import NoticeCard from './NoticeCard.astro';
+import { publishedNotices } from '../data/site';
+import { serviceDate } from '../data/notice-date';
+import { noticeCopy } from '../i18n/notices';
+import { type Locale } from '../i18n/ui';
+
+const { locale } = Astro.props as { locale: Locale };
+const copy = noticeCopy[locale];
+const day = serviceDate();
+const notices = publishedNotices();
+const current = notices.filter(({ until }) => !until || until >= day);
+const archive = notices
+  .filter(({ until }) => until && until < day)
+  .sort((first, second) => (second.until ?? '').localeCompare(first.until ?? ''));
+---
+
+<Base locale={locale} page="notices" title={`${copy.title} — STSV`} description={copy.description}>
+  <div class="wrap notices-page">
+    <header>
+      <h1>{copy.title}</h1>
+      <p>{copy.description}</p>
+    </header>
+    <section aria-labelledby="current-notices">
+      <h2 id="current-notices">{copy.current}</h2>
+      <div class="notices-page__list">
+        {current.length ? current.map((notice) => <NoticeCard notice={notice} locale={locale} />) : <p>{copy.empty}</p>}
+      </div>
+    </section>
+    {archive.length > 0 && (
+      <section aria-labelledby="past-notices">
+        <h2 id="past-notices">{copy.archive}</h2>
+        <div class="notices-page__list">
+          {archive.map((notice) => <NoticeCard notice={notice} locale={locale} />)}
+        </div>
+      </section>
+    )}
+  </div>
+</Base>
+
+<style>
+  .notices-page { width: min(calc(100% - 2rem), 52rem); padding-block: clamp(1.75rem, 5vw, 3.5rem); }
+  .notices-page header p { color: var(--gray-600); }
+  .notices-page section { margin-top: 2rem; }
+  .notices-page h2 { font-size: clamp(1.2rem, 3vw, 1.5rem); margin-bottom: .85rem; }
+  .notices-page__list { display: grid; gap: .85rem; }
+</style>

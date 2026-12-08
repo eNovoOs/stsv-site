@@ -27,6 +27,7 @@ export const routes = {
   documents: { fr: 'documents', en: 'documents', es: 'documentos' },
   tutorials: { fr: 'tutoriels', en: 'tutorials', es: 'tutoriales' },
   contact: { fr: 'contact', en: 'contact', es: 'contacto' },
+  notices: { fr: 'avis', en: 'notices', es: 'avisos' },
   newsletter: { fr: 'infolettre', en: 'newsletter', es: 'boletin' },
   /* Page de campagne étudiante : elle n'existe qu'en français, d'où le même
      slug partout. Voir `pageLocales` plus bas. */

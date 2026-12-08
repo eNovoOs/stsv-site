@@ -1,5 +1,6 @@
 ---
 import { useTranslations, path, type Locale } from '../i18n/ui';
+import { noticeCopy } from '../i18n/notices';
 import { contact, privacyDoc, ticketOffice } from '../data/site';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -21,6 +22,7 @@ const year = new Date().getFullYear();
       <address>{ticketOffice.address}</address>
     </div>
     <nav class="ftr__links" aria-label={t('home.quickLinks')}>
+      <a href={path('notices', locale)}>{noticeCopy[locale].title}</a>
       <a href={path('contact', locale)}>{t('nav.contact')}</a>
       <a href={privacyDoc}>{t('footer.privacy')}</a>
       <a href={path('newsletter', locale)}>{t('nav.newsletter')}</a>

@@ -1,0 +1,63 @@
+---
+import { publishedNotices } from '../data/site';
+import { serviceDate } from '../data/notice-date';
+import { noticeCopy } from '../i18n/notices';
+import { path, type Locale } from '../i18n/ui';
+
+const { locale } = Astro.props as { locale: Locale };
+const copy = noticeCopy[locale];
+const day = serviceDate();
+const current = publishedNotices().filter(({ until }) => !until || until >= day);
+---
+
+<aside class="notice-strip" aria-label={copy.title}>
+  <div class="wrap notice-strip__inner" data-notice-strip>
+    <div class="notice-strip__feature">
+      {current.map((notice, index) => (
+        <a
+          class:list={['notice-strip__lead', { 'notice-strip__lead--urgent': notice.tone === 'alert' }]}
+          href={`${path('notices', locale)}#${notice.id}`}
+          data-notice-end={notice.until ?? ''}
+          hidden={index !== 0}
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 11v5m0-8v1" />
+          </svg>
+          {notice.title[locale]}
+        </a>
+      ))}
+    </div>
+    <a class="notice-strip__all" href={path('notices', locale)}>{copy.all} <span aria-hidden="true">→</span></a>
+  </div>
+</aside>
+
+<style>
+  .notice-strip { background: #eef4ff; border-bottom: 1px solid #dce6fa; color: var(--ink-900); }
+  .notice-strip__inner { display: flex; align-items: center; justify-content: space-between; gap: .35rem 1rem; flex-wrap: wrap; }
+  .notice-strip__feature:not(:has(a:not([hidden]))) { display: none; }
+  .notice-strip a { font-size: .84rem; line-height: 1.35; font-weight: 600; overflow-wrap: anywhere; }
+  .notice-strip__lead, .notice-strip__all { min-height: 44px; display: inline-flex; align-items: center; gap: .5rem; padding-block: .4rem; }
+  .notice-strip__lead[hidden] { display: none; }
+  .notice-strip__lead { color: inherit; text-decoration: none; }
+  .notice-strip__lead:hover { text-decoration: underline; }
+  .notice-strip__lead svg { flex: none; color: #1746ae; }
+  .notice-strip__lead--urgent, .notice-strip__lead--urgent svg { color: #961e28; }
+  .notice-strip__all { color: #1746ae; text-underline-offset: .2em; }
+  @media (max-width: 540px) {
+    .notice-strip__inner { gap: 0; }
+    .notice-strip__feature { flex-basis: 100%; }
+    .notice-strip__feature:has(a:not([hidden])) + .notice-strip__all { margin-left: 26px; }
+  }
+  @media print { .notice-strip { display: none; } }
+</style>
+
+<script>
+  import { serviceDate } from '../data/notice-date';
+
+  const strip = document.querySelector('[data-notice-strip]');
+  const day = serviceDate();
+  const leads = Array.from(strip?.querySelectorAll<HTMLElement>('[data-notice-end]') ?? []);
+  const first = leads.find((lead) => !lead.dataset.noticeEnd || lead.dataset.noticeEnd >= day);
+  leads.forEach((lead) => { lead.hidden = lead !== first; });
+</script>
