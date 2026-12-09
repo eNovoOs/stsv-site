@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from './PageHero.astro';
 import FareTable from './FareTable.astro';
 import { useTranslations, path, type Locale } from '../i18n/ui';
-import { lines, fares, contact } from '../data/site';
+import { lines, fares, contact, line99JanuarySchedule } from '../data/site';
 import { services as c } from '../data/content';
 import hero from '../assets/images/card-lignes-fixes.jpg';
 
@@ -39,10 +39,25 @@ const lineLabel = { fr: 'Ligne', en: 'Line', es: 'Línea' }[locale];
               <p class="line__route">{l.route[locale]}</p>
               <p class="line__freq">{l.frequency[locale]}</p>
             </div>
-            <a class="btn btn--file" href={l.schedule}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
-              {t('cta.schedule')}
-            </a>
+            <div class="line__actions">
+              <a class="btn btn--file" href={l.schedule}>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
+                {l.number === '99' ? {
+                  fr: 'Horaire jusqu’au 3 janvier 2027',
+                  en: 'Schedule through January 3, 2027',
+                  es: 'Horario hasta el 3 de enero de 2027',
+                }[locale] : t('cta.schedule')}
+              </a>
+              {l.number === '99' && (
+                <a class="btn btn--file" href={`/documents/${line99JanuarySchedule}`}>
+                  {{
+                    fr: 'Horaire dès le 4 janvier 2027',
+                    en: 'Schedule from January 4, 2027',
+                    es: 'Horario desde el 4 de enero de 2027',
+                  }[locale]}
+                </a>
+              )}
+            </div>
           </li>
         ))}
       </ul>
@@ -76,6 +91,7 @@ const lineLabel = { fr: 'Ligne', en: 'Line', es: 'Línea' }[locale];
   </section>
 </Base>
 <style>
+  .line__actions { display: grid; gap: .5rem; }
   .lead-p { font-size: var(--step-1); margin-bottom: var(--sp-7); }
   .lines { list-style: none; margin: 0 0 var(--sp-5); padding: 0; display: grid; gap: var(--sp-4); }
   .line { display: grid; gap: var(--sp-3); align-items: start; }

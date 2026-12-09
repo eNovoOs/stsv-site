@@ -289,7 +289,7 @@ export const lines: Line[] = [
       en: 'Runs 7 days a week.',
       es: 'Circula los 7 días de la semana.',
     },
-    schedule: '/documents/Horaires-lignes-10-30-99_du-3-nov-2025_v2.pdf',
+    schedule: '/documents/horaire-ligne-30.pdf',
   },
   {
     number: '99',
@@ -573,17 +573,12 @@ export const documents: Doc[] = [
     },
   },
   {
-    file: 'Horaires-lignes-10-30-99_du-3-nov-2025_v2.pdf',
+    file: 'horaire-ligne-30.pdf',
     category: 'schedules',
     title: {
-      fr: 'Horaires — lignes 10, 30 et 99',
-      en: 'Schedules — lines 10, 30 and 99',
-      es: 'Horarios — líneas 10, 30 y 99',
-    },
-    note: {
-      fr: 'Pour la ligne 99, cet horaire s’applique jusqu’au 3 janvier 2027.',
-      en: 'For line 99, this schedule applies through January 3, 2027.',
-      es: 'Para la línea 99, este horario se aplica hasta el 3 de enero de 2027.',
+      fr: 'Horaire — ligne 30, Beauharnois',
+      en: 'Schedule — line 30, Beauharnois',
+      es: 'Horario — línea 30, Beauharnois',
     },
   },
   {

@@ -409,6 +409,14 @@ export const adapted = {
   },
   bookingFiles: [
     {
+      file: 'demandes-reservation-transport-adapte.xlsx',
+      label: {
+        fr: 'Demandes de réservations en transport adapté (Excel)',
+        en: 'Adapted transportation booking requests (Excel, in French)',
+        es: 'Solicitudes de reserva de transporte adaptado (Excel, en francés)',
+      },
+    },
+    {
       file: 'Reservations-travail-et-plateaux-activites.xls',
       label: {
         fr: 'Réservations pour le travail et les plateaux d’activités',
