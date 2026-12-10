@@ -414,7 +414,7 @@ const PARADAS_RAW = [
 {"id":5319,"nom":"Boucherie (144 Route Sainte-Catherine)","position_gps":{"Latitude":45.2981634493404,"Longitude":-74.3107456751447},"secteur":"St-Polycarpe","numero":"6020"},
 {"id":5320,"nom":"Hôtel de ville (1263 chemin Élie-Auclair)","position_gps":{"Latitude":45.3018619636754,"Longitude":-74.3040354328148},"secteur":"St-Polycarpe","numero":"6030"},
 {"id":5321,"nom":"Macco Organiques (100 rue McArthur)","position_gps":{"Latitude":45.26360349605,"Longitude":-74.1048041706447},"secteur":"Valleyfield - 200","numero":"285"},
-{"id":5322,"nom":"François-Xavier-Garneau / Av. de la Traversée","position_gps":{"Latitude":45.2742402194845,"Longitude":-74.1243485965738},"secteur":"Grande-Île - 1000","numero":"1069"},
+{"id":5322,"nom":"Marie-Uguay / François-Xavier Garneau","position_gps":{"Latitude":45.27666,"Longitude":-74.12736},"secteur":"Grande-Île - 1000","numero":"1069"},
 {"id":5323,"nom":"570 Boul. Des Érables (Trial Design)","position_gps":{"Latitude":45.2399767525738,"Longitude":-74.096402319528},"secteur":"Valleyfield - 600","numero":"666"},
 {"id":5324,"nom":"Bissonnette & Loiselle","position_gps":{"Latitude":45.262881412005854,"Longitude":-74.20190225479239},"secteur":"Les Coteaux","numero":"4090"},
 {"id":5325,"nom":"Rue des Alexandrins & Av. Lecompte","position_gps":{"Latitude":45.2796804783132,"Longitude":-74.13612718406625},"secteur":"Grande-Île - 1000","numero":"1055"},
